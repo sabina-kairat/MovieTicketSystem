@@ -1,4 +1,3 @@
-
 public class Viewer extends Person {
 
     public Viewer(String name, int age) {
