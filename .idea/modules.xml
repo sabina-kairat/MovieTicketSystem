@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/MovieTicket.iml" filepath="$PROJECT_DIR$/MovieTicket.iml" />
+      <module fileurl="file://$PROJECT_DIR$/MovieTicketSystem.iml" filepath="$PROJECT_DIR$/MovieTicketSystem.iml" />
     </modules>
   </component>
 </project>

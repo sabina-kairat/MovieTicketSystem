@@ -56,4 +56,33 @@ public class Film {
         System.out.println("Duration: " + duration + " minutes");
         System.out.printf("Price: %.2f KZT%n", price);
     }
+    @Override
+    public String toString() {
+        return "Title: " + title
+                + ", Genre: " + genre
+                + ", Duration: " + duration + " minutes"
+                + ", Price: " + price + " KZT";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Film film = (Film) obj;
+
+        return duration == film.duration
+                && Double.compare(price, film.price) == 0
+                && java.util.Objects.equals(title, film.title)
+                && java.util.Objects.equals(genre, film.genre);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(title, genre, duration, price);
+    }
+
 }

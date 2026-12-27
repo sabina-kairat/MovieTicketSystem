@@ -38,4 +38,33 @@ public class Cinema {
         } else {
             return false;
         }
-    } }
+    }
+
+    @Override
+    public String toString() {
+        return "Cinema: " + name
+                + ", Address: " + address
+                + ", Available seats: " + availableSeats;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Cinema cinema = (Cinema) obj;
+
+        return java.util.Objects.equals(name, cinema.name)
+                && java.util.Objects.equals(address, cinema.address);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(name, address);
+    }
+
+
+}

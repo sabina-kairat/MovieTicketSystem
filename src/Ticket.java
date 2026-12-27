@@ -1,4 +1,3 @@
-
 public class Ticket {
 
     private Film film;
@@ -81,4 +80,38 @@ public class Ticket {
 
         System.out.println("==============================");
     }
+
+    @Override
+    public String toString() {
+        return "Ticket: Viewer = " + viewer.getName()
+                + ", Film = " + film.getTitle()
+                + ", Cinema = " + cinema.getName()
+                + ", Seat = " + seatNumber
+                + ", Price = " + price + " KZT";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Ticket ticket = (Ticket) obj;
+
+        return Double.compare(price, ticket.price) == 0
+                && java.util.Objects.equals(film, ticket.film)
+                && java.util.Objects.equals(viewer, ticket.viewer)
+                && java.util.Objects.equals(cinema, ticket.cinema)
+                && java.util.Objects.equals(seatNumber, ticket.seatNumber);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(
+                film, viewer, cinema, seatNumber, price
+        );
+    }
+
 }

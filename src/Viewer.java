@@ -1,28 +1,40 @@
-public class Viewer {
-    private String name;
-    private int age;
-    public Viewer(String name,int age){
-        this.name = name;
-        this.age = age;
-    }
-    public String getName(){
 
-        return name;
-    }
-    public void setName(String name){
-        this.name = name;
-    }
-    public int getAge(){
+public class Viewer extends Person {
 
-        return age;
+    public Viewer(String name, int age) {
+        super(name, age);
     }
-    public void setAge(int age){
 
-        this.age = age;
+    @Override
+    public void displayInfo() {
+        System.out.println("Viewer: " + getName());
+        System.out.println("Age: " + getAge());
     }
-    public void displayInfo(){
-        System.out.println("Viewer:" + name);
-        System.out.println("Age:" + age);
+
+    @Override
+    public String toString() {
+        return "Viewer: " + getName()
+                + ", Age: " + getAge();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        Viewer viewer = (Viewer) obj;
+
+        return getAge() == viewer.getAge()
+                && java.util.Objects.equals(
+                getName(), viewer.getName()
+        );
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(getName(), getAge());
     }
 }
-
